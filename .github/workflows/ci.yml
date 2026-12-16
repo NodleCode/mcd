@@ -100,6 +100,17 @@ jobs:
           --fail-under-regions 95
           --summary-only
 
+      - name: Keep trust-relay out of the cache
+        # The deploy key reads all of NodleCode/trust-relay, which is private. rust-cache saves
+        # ~/.cargo/git and target/ after this step, and pull requests from forks can restore caches
+        # made on main, so drop the checkout and trust-auth's build output first.
+        if: always()
+        run: |
+          rm -rf ~/.cargo/git/db/trust-relay-* ~/.cargo/git/checkouts/trust-relay-*
+          if [ -d target ]; then
+            find target -depth \( -name '*trust_auth*' -o -name 'trust-auth-*' \) -exec rm -rf {} +
+          fi
+
   images:
     name: container image (${{ matrix.target }})
     runs-on: ubuntu-latest
@@ -129,8 +140,8 @@ jobs:
           target: ${{ matrix.target }}
           push: false
           ssh: default=${{ env.SSH_AUTH_SOCK }}
-          cache-from: type=gha,scope=${{ matrix.target }}
-          cache-to: type=gha,mode=max,scope=${{ matrix.target }}
+          # No layer cache: its layers would hold binaries built from trust-relay, readable by
+          # pull requests from forks. The Dockerfile's cache mounts stay local to the runner.
 
   canonicalization:
     name: canonicalization corpus regenerates unchanged
