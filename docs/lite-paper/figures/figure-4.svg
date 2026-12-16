@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" viewBox="0 0 760 250" role="img" aria-label="From the shared secret to a meeting address and two envelope keys"><style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;fill:#15171c}.t-s{font-size:11.5px}.t-xs{font-size:10px;fill:#5a6170}.t-b{font-weight:600}.t-m{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}.t-acc{fill:#0d6e6e}.t-warn{fill:#b4501a}.t-vio{fill:#5b3fb3}</style><rect width="760" height="250" rx="10" fill="#ffffff" stroke="#d9dce3"/>
+      <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15171c"/></marker></defs>
+      <rect x="20" y="26" width="200" height="50" rx="8" fill="#fff" stroke="#15171c"/>
+      <text x="120" y="48" text-anchor="middle" class="t-s t-b">Alice: her private key x</text>
+      <text x="120" y="65" text-anchor="middle" class="t-xs">× Bob's public key from the directory</text>
+      <rect x="540" y="26" width="200" height="50" rx="8" fill="#fff" stroke="#15171c"/>
+      <text x="640" y="48" text-anchor="middle" class="t-s t-b">Bob: his private key y</text>
+      <text x="640" y="65" text-anchor="middle" class="t-xs">× Alice's public key from the directory</text>
+      <path d="M220,62 C290,90 320,100 330,104" fill="none" stroke="#15171c" stroke-width="1.4" marker-end="url(#ar4)"/>
+      <path d="M540,62 C470,90 440,100 430,104" fill="none" stroke="#15171c" stroke-width="1.4" marker-end="url(#ar4)"/>
+      <rect x="300" y="96" width="160" height="40" rx="20" fill="#5b3fb3"/>
+      <text x="380" y="121" text-anchor="middle" class="t-s t-b" style="fill:#fff">same secret S</text>
+      <text x="380" y="154" text-anchor="middle" class="t-xs">mixed with: both numbers, both public keys, both key generations</text>
+      <path d="M330,162 L170,190" stroke="#15171c" stroke-width="1.2" marker-end="url(#ar4)"/>
+      <path d="M380,162 L380,190" stroke="#15171c" stroke-width="1.2" marker-end="url(#ar4)"/>
+      <path d="M430,162 L590,190" stroke="#15171c" stroke-width="1.2" marker-end="url(#ar4)"/>
+      <rect x="70" y="192" width="200" height="46" rx="8" fill="#eeeafa" stroke="#5b3fb3"/>
+      <text x="170" y="212" text-anchor="middle" class="t-s t-b t-vio">meeting address</text>
+      <text x="170" y="228" text-anchor="middle" class="t-xs">32 bytes, looks random</text>
+      <rect x="290" y="192" width="180" height="46" rx="8" fill="#fff" stroke="#5b3fb3"/>
+      <text x="380" y="212" text-anchor="middle" class="t-s t-b">key for side 0</text>
+      <text x="380" y="228" text-anchor="middle" class="t-xs">seals side 0's envelope</text>
+      <rect x="490" y="192" width="200" height="46" rx="8" fill="#fff" stroke="#5b3fb3"/>
+      <text x="590" y="212" text-anchor="middle" class="t-s t-b">key for side 1</text>
+      <text x="590" y="228" text-anchor="middle" class="t-xs">seals side 1's envelope</text>
+    </svg>

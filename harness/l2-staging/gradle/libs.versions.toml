@@ -1,0 +1,28 @@
+[versions]
+agp = "9.5.3"
+kotlin = "2.4.21"
+kover = "0.9.11"
+# libsodium for ristretto255, Ed25519 and ChaCha20-Poly1305 (stack doc section 4).
+libsodium = "0.9.6"
+# HKDF-SHA-256. The stack doc already plans BouncyCastle on Android for ML-KEM and blind RSA.
+bouncycastle = "1.87"
+# Protocol state: the canonicalization corpus is generated at this release
+# (harness/vectors/canonicalization.md). Bump it only with a regenerated corpus.
+libphonenumber = "9.0.43"
+serialization = "1.13.0"
+junit = "6.1.3"
+
+[libraries]
+libsodium = { module = "com.ionspin.kotlin:multiplatform-crypto-libsodium-bindings", version.ref = "libsodium" }
+bouncycastle = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
+libphonenumber = { module = "com.googlecode.libphonenumber:libphonenumber", version.ref = "libphonenumber" }
+serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+
+[plugins]
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }

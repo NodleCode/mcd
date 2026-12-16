@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-label="Sequence of confirm and leave"><style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;fill:#15171c}.t-s{font-size:11.5px}.t-xs{font-size:10px;fill:#5a6170}.t-b{font-weight:600}.t-m{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}.t-acc{fill:#0d6e6e}.t-warn{fill:#b4501a}.t-vio{fill:#5b3fb3}</style><rect width="760" height="420" rx="10" fill="#ffffff" stroke="#d9dce3"/>
+      <defs>
+        <marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15171c"/></marker>
+        <marker id="ar6v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b3fb3"/></marker>
+      </defs>
+      <rect x="60" y="12" width="120" height="30" rx="8" fill="#fff" stroke="#15171c"/><text x="120" y="32" text-anchor="middle" class="t-s t-b">Alice</text>
+      <rect x="320" y="12" width="120" height="30" rx="8" fill="#eeeafa" stroke="#5b3fb3"/><text x="380" y="32" text-anchor="middle" class="t-s t-b t-vio">Meeting point</text>
+      <rect x="580" y="12" width="120" height="30" rx="8" fill="#fff" stroke="#15171c"/><text x="640" y="32" text-anchor="middle" class="t-s t-b">Bob</text>
+      <line x1="120" y1="42" x2="120" y2="408" stroke="#c4c8d0" stroke-dasharray="3 3"/>
+      <line x1="380" y1="42" x2="380" y2="408" stroke="#c4c8d0" stroke-dasharray="3 3"/>
+      <line x1="640" y1="42" x2="640" y2="408" stroke="#c4c8d0" stroke-dasharray="3 3"/>
+      <text x="16" y="62" class="t-xs">after the match of Figure 5</text>
+      <!-- Bob ack -->
+      <text x="510" y="72" text-anchor="middle" class="t-xs">sync, Bob's envelope now carries ack</text>
+      <path d="M640,78 L384,78" stroke="#15171c" stroke-width="1.4" marker-end="url(#ar6)"/>
+      <text x="510" y="98" text-anchor="middle" class="t-xs">Alice's envelope, no ack yet</text>
+      <path d="M380,104 L636,104" stroke="#15171c" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar6)"/>
+      <!-- Alice ack -->
+      <text x="250" y="132" text-anchor="middle" class="t-xs">sync, Alice's envelope now carries ack</text>
+      <path d="M120,138 L376,138" stroke="#15171c" stroke-width="1.4" marker-end="url(#ar6)"/>
+      <text x="250" y="158" text-anchor="middle" class="t-xs t-vio">Bob's envelope with ack</text>
+      <path d="M380,164 L124,164" stroke="#5b3fb3" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ar6v)"/>
+      <rect x="400" y="140" width="170" height="44" rx="6" fill="#f5f6f8" stroke="#d9dce3"/>
+      <text x="485" y="157" text-anchor="middle" class="t-xs">Alice's own ack was not stored</text>
+      <text x="485" y="172" text-anchor="middle" class="t-xs">before this sync, so she stays</text>
+      <!-- Bob first sight -->
+      <text x="510" y="210" text-anchor="middle" class="t-xs">sync, still with ack</text>
+      <path d="M640,216 L384,216" stroke="#15171c" stroke-width="1.4" marker-end="url(#ar6)"/>
+      <text x="510" y="236" text-anchor="middle" class="t-xs t-vio">Alice's envelope with ack</text>
+      <path d="M380,242 L636,242" stroke="#5b3fb3" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ar6v)"/>
+      <rect x="140" y="220" width="220" height="44" rx="6" fill="#eeeafa" stroke="#5b3fb3"/>
+      <text x="250" y="237" text-anchor="middle" class="t-xs t-vio">Bob: first sight of Alice's ack, and my</text>
+      <text x="250" y="252" text-anchor="middle" class="t-xs t-vio">ack was stored before it → rule 1, leave</text>
+      <text x="510" y="280" text-anchor="middle" class="t-xs">drop(address, side 1)</text>
+      <path d="M640,286 L384,286" stroke="#15171c" stroke-width="1.4" marker-end="url(#ar6)"/>
+      <!-- Alice empty -->
+      <text x="250" y="316" text-anchor="middle" class="t-xs">next sync</text>
+      <path d="M120,322 L376,322" stroke="#15171c" stroke-width="1.4" marker-end="url(#ar6)"/>
+      <text x="250" y="342" text-anchor="middle" class="t-xs">other side is empty</text>
+      <path d="M380,348 L124,348" stroke="#15171c" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar6)"/>
+      <rect x="400" y="326" width="200" height="44" rx="6" fill="#eeeafa" stroke="#5b3fb3"/>
+      <text x="500" y="343" text-anchor="middle" class="t-xs t-vio">Alice already saw Bob's ack and</text>
+      <text x="500" y="358" text-anchor="middle" class="t-xs t-vio">now finds him gone → rule 2, leave</text>
+      <text x="250" y="384" text-anchor="middle" class="t-xs">drop(address, side 0)</text>
+      <path d="M120,390 L376,390" stroke="#15171c" stroke-width="1.4" marker-end="url(#ar6)"/>
+      <text x="392" y="404" class="t-xs t-b t-vio">nothing left for this pair</text>
+    </svg>

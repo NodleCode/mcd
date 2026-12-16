@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270" role="img" aria-label="Looking up a contact in the filter and the key table"><style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;fill:#15171c}.t-s{font-size:11.5px}.t-xs{font-size:10px;fill:#5a6170}.t-b{font-weight:600}.t-m{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}.t-acc{fill:#0d6e6e}.t-warn{fill:#b4501a}.t-vio{fill:#5b3fb3}</style><rect width="760" height="270" rx="10" fill="#ffffff" stroke="#d9dce3"/>
+      <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15171c"/></marker></defs>
+      <rect x="20" y="105" width="130" height="58" rx="8" fill="#0d6e6e"/>
+      <text x="85" y="130" text-anchor="middle" class="t-s t-b" style="fill:#fff">Scrambled ID</text>
+      <text x="85" y="148" text-anchor="middle" class="t-xs" style="fill:#d7ecea">of a contact</text>
+      <path d="M150,120 C190,100 200,70 236,64" fill="none" stroke="#15171c" stroke-width="1.4" marker-end="url(#ar3)"/>
+      <path d="M150,150 C190,170 200,196 236,202" fill="none" stroke="#15171c" stroke-width="1.4" marker-end="url(#ar3)"/>
+      <!-- filter -->
+      <text x="240" y="28" class="t-s t-b">Membership filter</text>
+      <text x="240" y="44" class="t-xs">buckets of three 32-bit tags</text>
+      <g>
+        <rect x="240" y="52" width="60" height="26" rx="4" fill="#fff" stroke="#c4c8d0"/>
+        <rect x="304" y="52" width="60" height="26" rx="4" fill="#e3f1f0" stroke="#0d6e6e" stroke-width="1.6"/>
+        <rect x="368" y="52" width="60" height="26" rx="4" fill="#fff" stroke="#c4c8d0"/>
+        <rect x="432" y="52" width="60" height="26" rx="4" fill="#fff" stroke="#c4c8d0"/>
+        <rect x="496" y="52" width="60" height="26" rx="4" fill="#e3f1f0" stroke="#0d6e6e" stroke-width="1.6"/>
+        <rect x="560" y="52" width="60" height="26" rx="4" fill="#fff" stroke="#c4c8d0"/>
+        <text x="334" y="69" text-anchor="middle" class="t-xs t-acc">bucket 1</text>
+        <text x="526" y="69" text-anchor="middle" class="t-xs t-acc">bucket 2</text>
+      </g>
+      <text x="632" y="62" class="t-s">tag found?</text>
+      <text x="632" y="78" class="t-s t-b t-acc">→ registered</text>
+      <!-- key table -->
+      <text x="240" y="122" class="t-s t-b">Key table</text>
+      <text x="240" y="138" class="t-xs">buckets of three sealed 52-byte boxes, no labels, empty slots are random bytes</text>
+      <g>
+        <rect x="240" y="150" width="188" height="72" rx="6" fill="#fff" stroke="#0d6e6e" stroke-width="1.6"/>
+        <text x="334" y="166" text-anchor="middle" class="t-xs t-acc">bucket h1</text>
+        <rect x="250" y="174" width="52" height="38" rx="4" fill="#f5f6f8" stroke="#c4c8d0"/><text x="276" y="198" text-anchor="middle" class="t-s">🔒</text>
+        <rect x="308" y="174" width="52" height="38" rx="4" fill="#f5f6f8" stroke="#c4c8d0"/><text x="334" y="198" text-anchor="middle" class="t-s">🔒</text>
+        <rect x="366" y="174" width="52" height="38" rx="4" fill="#f5f6f8" stroke="#c4c8d0"/><text x="392" y="198" text-anchor="middle" class="t-s">🔒</text>
+        <rect x="438" y="150" width="188" height="72" rx="6" fill="#fff" stroke="#0d6e6e" stroke-width="1.6"/>
+        <text x="532" y="166" text-anchor="middle" class="t-xs t-acc">bucket h2</text>
+        <rect x="448" y="174" width="52" height="38" rx="4" fill="#f5f6f8" stroke="#c4c8d0"/><text x="474" y="198" text-anchor="middle" class="t-s">🔒</text>
+        <rect x="506" y="174" width="52" height="38" rx="4" fill="#e3f1f0" stroke="#0d6e6e" stroke-width="1.8"/><text x="532" y="198" text-anchor="middle" class="t-s">🔓</text>
+        <rect x="564" y="174" width="52" height="38" rx="4" fill="#f5f6f8" stroke="#c4c8d0"/><text x="590" y="198" text-anchor="middle" class="t-s">🔒</text>
+      </g>
+      <path d="M532,212 L532,236" stroke="#0d6e6e" stroke-width="1.4" marker-end="url(#ar3)"/>
+      <text x="532" y="254" text-anchor="middle" class="t-s t-b t-acc">contact's public key + key generation</text>
+      <text x="640" y="190" class="t-xs">try all six,</text>
+      <text x="640" y="204" class="t-xs">one opens</text>
+    </svg>

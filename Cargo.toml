@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+members = ["crates/mcd-core", "builder", "directory", "harness/sim"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+publish = false
+repository = "https://github.com/NodleCode/mcd"
+
+# Tests run thousands of ristretto255 operations. Unoptimised curve25519-dalek made the builder's
+# 100k-user test exceed CI's 20-minute limit. Workspace crates stay at opt-level 0.
+[profile.dev.package."*"]
+opt-level = 3

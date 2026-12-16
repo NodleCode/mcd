@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="210" viewBox="0 0 760 210" role="img" aria-label="Post-quantum ratchet"><style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;fill:#15171c}.t-s{font-size:11.5px}.t-xs{font-size:10px;fill:#5a6170}.t-b{font-weight:600}.t-m{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}.t-acc{fill:#0d6e6e}.t-warn{fill:#b4501a}.t-vio{fill:#5b3fb3}</style><rect width="760" height="210" rx="10" fill="#ffffff" stroke="#d9dce3"/>
+      <defs><marker id="ar9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15171c"/></marker></defs>
+      <rect x="20" y="40" width="210" height="120" rx="10" fill="#eeeafa" stroke="#5b3fb3"/>
+      <text x="125" y="64" text-anchor="middle" class="t-s t-b t-vio">1 · Classical address</text>
+      <text x="125" y="86" text-anchor="middle" class="t-xs">each side posts a fresh ML-KEM-768</text>
+      <text x="125" y="101" text-anchor="middle" class="t-xs">public key it never publishes,</text>
+      <text x="125" y="116" text-anchor="middle" class="t-xs">then a ciphertext to the other's key,</text>
+      <text x="125" y="131" text-anchor="middle" class="t-xs">inside sealed envelopes</text>
+      <path d="M230,100 L290,100" stroke="#15171c" stroke-width="1.4" marker-end="url(#ar9)"/>
+      <rect x="292" y="40" width="190" height="120" rx="10" fill="#fff" stroke="#15171c"/>
+      <text x="387" y="64" text-anchor="middle" class="t-s t-b">2 · Both sides derive</text>
+      <text x="387" y="88" text-anchor="middle" class="t-m">S + secret₁ + secret₂</text>
+      <text x="387" y="110" text-anchor="middle" class="t-xs">→ new post-quantum address</text>
+      <text x="387" y="126" text-anchor="middle" class="t-xs">→ new envelope keys</text>
+      <path d="M482,100 L542,100" stroke="#15171c" stroke-width="1.4" marker-end="url(#ar9)"/>
+      <rect x="544" y="40" width="196" height="120" rx="10" fill="#e3f1f0" stroke="#0d6e6e"/>
+      <text x="642" y="64" text-anchor="middle" class="t-s t-b t-acc">3 · Move and drop</text>
+      <text x="642" y="88" text-anchor="middle" class="t-xs">continue at the new address,</text>
+      <text x="642" y="103" text-anchor="middle" class="t-xs">delete the records at the old one</text>
+      <text x="642" y="126" text-anchor="middle" class="t-xs">on migration, not on expiry</text>
+      <text x="380" y="190" text-anchor="middle" class="t-xs">The new address needs the ML-KEM secrets, which only the two devices can recover.</text>
+    </svg>

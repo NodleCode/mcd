@@ -1,0 +1,196 @@
+name: Release client libraries
+
+# One vX.Y.Z tag releases both platforms at version X.Y.Z (docs/integration/03-releases.md):
+# Android as com.nodle.mcd:mcd, com.nodle.mcd:mcd-android and the debug-only com.nodle.mcd:mcd-testing
+# on GitHub Packages, iOS as the root
+# Package.swift, which SwiftPM resolves by the tag itself. A manual run is a dry run: it publishes to
+# a directory and uploads it as a workflow artifact, never to GitHub Packages.
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version for the dry run (X.Y.Z). Nothing is published."
+        required: true
+        default: "0.0.0"
+
+# One release at a time. A running release is never cancelled half way through publishing.
+concurrency:
+  group: release-clients
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  XCODE: /Applications/Xcode_16.4.app
+
+jobs:
+  version:
+    name: version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      publish: ${{ steps.v.outputs.publish }}
+    steps:
+      # Third-party and GitHub actions are pinned by commit in this workflow, since it can write packages.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Version from the tag, or the dry run's input
+        id: v
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            version="${GITHUB_REF_NAME#v}"
+            publish=true
+            # A release is cut from main only, so every published version is reviewed code.
+            git fetch -q origin main
+            if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+              echo "::error::$GITHUB_REF_NAME is not on main. Tag a commit on main."
+              exit 1
+            fi
+          else
+            version="$INPUT_VERSION"
+            publish=false
+          fi
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::'$version' is not X.Y.Z"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+
+  kotlin:
+    name: Kotlin · every corpus · coverage · Android module
+    needs: version
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: clients/kotlin
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
+
+      - name: The same checks as ci.yml's kotlin-client job
+        run: ./gradlew --no-daemon :mcd:test :mcd:koverVerify :mcd:koverLog :mcd-android:assembleRelease :mcd-testing:assemble
+
+  swift:
+    name: Swift · root package builds for iOS and macOS
+    needs: version
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: |
+          sudo xcode-select -s "$XCODE"
+          swift --version
+
+      - name: The root Package.swift mirrors clients/swift/Package.swift
+        run: clients/swift/scripts/check-root-manifest.sh
+
+      - name: Test the client (swift.yml's corpora and coverage)
+        working-directory: clients/swift
+        run: |
+          swift build --build-tests -Xswiftc -warnings-as-errors
+          swift test --enable-code-coverage
+          ./scripts/coverage.sh 80
+
+      - name: The root package builds for macOS, as an app resolves it
+        run: swift build -Xswiftc -warnings-as-errors
+
+      - name: The root package builds for iOS devices
+        run: xcodebuild build -scheme MCD -destination 'generic/platform=iOS' -quiet
+
+  publish:
+    name: publish Android artifacts
+    needs: [version, kotlin, swift]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    defaults:
+      run:
+        working-directory: clients/kotlin
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
+
+      - name: Refuse a version that is published already
+        # A published version never changes: an app that resolved it once must get the same bytes.
+        # Every module is checked, so a release that published one and failed on another stops
+        # here too: delete that version in the package settings first (03-releases.md).
+        if: needs.version.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for module in mcd mcd-android mcd-testing; do
+            url="https://maven.pkg.github.com/NodleCode/mcd/com/nodle/mcd/$module/$VERSION/$module-$VERSION.pom"
+            status=$(curl -sS -o /dev/null -w '%{http_code}' -u "x-access-token:$GH_TOKEN" "$url")
+            case "$status" in
+              200) echo "::error::com.nodle.mcd:$module:$VERSION is published already"; exit 1 ;;
+              404) ;;
+              *) echo "::error::GitHub Packages answered $status for $module $VERSION"; exit 1 ;;
+            esac
+          done
+
+      - name: Publish to GitHub Packages
+        if: needs.version.outputs.publish == 'true'
+        env:
+          ORG_GRADLE_PROJECT_GitHubPackagesUsername: ${{ github.actor }}
+          ORG_GRADLE_PROJECT_GitHubPackagesPassword: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew --no-daemon -PmcdVersion="$VERSION" publishAllPublicationsToGitHubPackagesRepository
+
+      - name: Dry run, to a directory
+        if: needs.version.outputs.publish != 'true'
+        run: ./gradlew --no-daemon -PmcdVersion="$VERSION" publishAllPublicationsToDryRunRepository
+
+      - name: All three modules are in the repository, and every ABI's full libsodium is in the AAR
+        if: needs.version.outputs.publish != 'true'
+        run: |
+          for module in mcd mcd-android mcd-testing; do
+            pom="build/release-repo/com/nodle/mcd/$module/$VERSION/$module-$VERSION.pom"
+            test -f "$pom" || { echo "::error::no $module $VERSION in the dry run"; exit 1; }
+          done
+          aar="build/release-repo/com/nodle/mcd/mcd-android/$VERSION/mcd-android-$VERSION.aar"
+          for abi in arm64-v8a armeabi-v7a x86 x86_64; do
+            unzip -l "$aar" | grep -q "jni/$abi/libsodium.so" || { echo "::error::no libsodium.so for $abi"; exit 1; }
+          done
+
+      - name: Keep the dry run's repository
+        if: needs.version.outputs.publish != 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mcd-${{ env.VERSION }}-dry-run
+          path: clients/kotlin/build/release-repo
+          retention-days: 7

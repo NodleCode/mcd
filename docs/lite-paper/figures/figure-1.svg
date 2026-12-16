@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-label="Overview: two phones, a directory, a meeting-point store and a token issuer"><style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;fill:#15171c}.t-s{font-size:11.5px}.t-xs{font-size:10px;fill:#5a6170}.t-b{font-weight:600}.t-m{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}.t-acc{fill:#0d6e6e}.t-warn{fill:#b4501a}.t-vio{fill:#5b3fb3}</style><rect width="760" height="330" rx="10" fill="#ffffff" stroke="#d9dce3"/>
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15171c"/></marker>
+        <marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d6e6e"/></marker>
+        <marker id="arv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b3fb3"/></marker>
+      </defs>
+      <!-- phones -->
+      <rect x="24" y="120" width="150" height="96" rx="16" fill="#fff" stroke="#15171c" stroke-width="1.5"/>
+      <text x="99" y="152" text-anchor="middle" class="t-b">Alice's phone</text>
+      <text x="99" y="172" text-anchor="middle" class="t-xs">address book,</text>
+      <text x="99" y="187" text-anchor="middle" class="t-xs">private keys,</text>
+      <text x="99" y="202" text-anchor="middle" class="t-xs">never leave it</text>
+      <rect x="586" y="120" width="150" height="96" rx="16" fill="#fff" stroke="#15171c" stroke-width="1.5"/>
+      <text x="661" y="152" text-anchor="middle" class="t-b">Bob's phone</text>
+      <text x="661" y="172" text-anchor="middle" class="t-xs">address book,</text>
+      <text x="661" y="187" text-anchor="middle" class="t-xs">private keys,</text>
+      <text x="661" y="202" text-anchor="middle" class="t-xs">never leave it</text>
+      <!-- directory -->
+      <rect x="255" y="22" width="250" height="80" rx="10" fill="#e3f1f0" stroke="#0d6e6e" stroke-width="1.5"/>
+      <text x="380" y="48" text-anchor="middle" class="t-b t-acc">Layer 1 · Private directory</text>
+      <text x="380" y="68" text-anchor="middle" class="t-s">"Which of my contacts are here?"</text>
+      <text x="380" y="87" text-anchor="middle" class="t-xs">scrambles numbers it cannot see</text>
+      <!-- store -->
+      <rect x="255" y="232" width="250" height="80" rx="10" fill="#eeeafa" stroke="#5b3fb3" stroke-width="1.5"/>
+      <text x="380" y="258" text-anchor="middle" class="t-b t-vio">Layer 2 · Meeting point</text>
+      <text x="380" y="278" text-anchor="middle" class="t-s">"Do we both want to connect?"</text>
+      <text x="380" y="297" text-anchor="middle" class="t-xs">sealed envelopes at random addresses</text>
+      <!-- issuer -->
+      <rect x="24" y="18" width="150" height="62" rx="10" fill="#fbeee6" stroke="#b4501a" stroke-width="1.2"/>
+      <text x="99" y="44" text-anchor="middle" class="t-b t-warn">Token issuer</text>
+      <text x="99" y="63" text-anchor="middle" class="t-xs">verifies your phone once</text>
+      <!-- arrows -->
+      <path d="M174,140 C220,110 230,80 253,66" fill="none" stroke="#0d6e6e" stroke-width="1.6" marker-end="url(#ara)"/>
+      <path d="M586,140 C540,110 530,80 507,66" fill="none" stroke="#0d6e6e" stroke-width="1.6" marker-end="url(#ara)"/>
+      <text x="204" y="130" class="t-xs t-acc">① blind lookup</text>
+      <text x="556" y="130" text-anchor="end" class="t-xs t-acc">① blind lookup</text>
+      <path d="M174,200 C220,230 230,262 253,270" fill="none" stroke="#5b3fb3" stroke-width="1.6" marker-end="url(#arv)" marker-start="url(#arv)"/>
+      <path d="M586,200 C540,230 530,262 507,270" fill="none" stroke="#5b3fb3" stroke-width="1.6" marker-end="url(#arv)" marker-start="url(#arv)"/>
+      <text x="206" y="262" text-anchor="end" class="t-xs t-vio">② deposit, check</text>
+      <text x="554" y="262" class="t-xs t-vio">② deposit, check</text>
+      <path d="M99,80 L99,118" fill="none" stroke="#b4501a" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+      <text x="92" y="96" text-anchor="end" class="t-xs t-warn">weekly</text>
+      <text x="92" y="108" text-anchor="end" class="t-xs t-warn">tokens</text>
+      <!-- the secret in the middle -->
+      <path d="M180,168 L580,168" stroke="#15171c" stroke-width="1" stroke-dasharray="2 4"/>
+      <rect x="285" y="152" width="190" height="32" rx="16" fill="#fff" stroke="#15171c"/>
+      <text x="380" y="173" text-anchor="middle" class="t-s">same secret, computed offline</text>
+    </svg>

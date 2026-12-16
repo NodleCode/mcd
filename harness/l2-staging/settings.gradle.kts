@@ -1,0 +1,25 @@
+pluginManagement {
+    repositories {
+        google()
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "mcd-l2-staging"
+
+// The Kotlin client from this repository, built from source: the driver exercises what is on the
+// branch, never a published artifact.
+includeBuild("../../clients/kotlin") {
+    dependencySubstitution {
+        substitute(module("com.nodle.mcd:mcd")).using(project(":mcd"))
+    }
+}

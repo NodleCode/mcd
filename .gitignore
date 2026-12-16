@@ -1,0 +1,4 @@
+/target
+# SwiftPM, from the root Package.swift
+/.build
+/.swiftpm

@@ -1,0 +1,16 @@
+[package]
+name = "mcd-sim"
+description = "Protocol-level end-to-end simulation of N synthetic users over L1 and the rendezvous v1."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+ed25519-dalek = "2"
+mcd-builder = { path = "../../builder" }
+mcd-core = { path = "../../crates/mcd-core" }
+rand_chacha = "0.3"
+thiserror = "2"

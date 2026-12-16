@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="210" viewBox="0 0 760 210" role="img" aria-label="Blind evaluation in four steps"><style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;fill:#15171c}.t-s{font-size:11.5px}.t-xs{font-size:10px;fill:#5a6170}.t-b{font-weight:600}.t-m{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}.t-acc{fill:#0d6e6e}.t-warn{fill:#b4501a}.t-vio{fill:#5b3fb3}</style><rect width="760" height="210" rx="10" fill="#ffffff" stroke="#d9dce3"/>
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15171c"/></marker></defs>
+      <rect x="14" y="20" width="460" height="160" rx="12" fill="#f5f6f8" stroke="#d9dce3"/>
+      <text x="26" y="40" class="t-xs">ON YOUR PHONE</text>
+      <rect x="490" y="20" width="256" height="160" rx="12" fill="#e3f1f0" stroke="#0d6e6e"/>
+      <text x="502" y="40" class="t-xs t-acc">ON THE DIRECTORY SERVER</text>
+      <!-- steps -->
+      <rect x="26" y="62" width="140" height="58" rx="8" fill="#fff" stroke="#15171c"/>
+      <text x="96" y="86" text-anchor="middle" class="t-s t-b">Contact's number</text>
+      <text x="96" y="104" text-anchor="middle" class="t-m">+447700900123</text>
+      <path d="M166,91 L194,91" stroke="#15171c" stroke-width="1.4" marker-end="url(#ar2)"/>
+      <rect x="196" y="62" width="150" height="58" rx="8" fill="#fff" stroke="#15171c"/>
+      <text x="271" y="86" text-anchor="middle" class="t-s t-b">Blind it</text>
+      <text x="271" y="104" text-anchor="middle" class="t-xs">multiply by a random r</text>
+      <path d="M346,82 C410,60 480,60 552,74" fill="none" stroke="#15171c" stroke-width="1.4" marker-end="url(#ar2)"/>
+      <text x="420" y="56" text-anchor="middle" class="t-xs">looks like random noise</text>
+      <rect x="554" y="62" width="180" height="58" rx="8" fill="#fff" stroke="#0d6e6e"/>
+      <text x="644" y="86" text-anchor="middle" class="t-s t-b">Apply secret key k</text>
+      <text x="644" y="104" text-anchor="middle" class="t-xs">and prove which key it used</text>
+      <path d="M554,108 C480,140 410,148 348,148" fill="none" stroke="#15171c" stroke-width="1.4" marker-end="url(#ar2)"/>
+      <rect x="196" y="126" width="150" height="44" rx="8" fill="#fff" stroke="#15171c"/>
+      <text x="271" y="146" text-anchor="middle" class="t-s t-b">Unblind, check proof</text>
+      <text x="271" y="162" text-anchor="middle" class="t-xs">remove r</text>
+      <path d="M196,148 L168,148" stroke="#15171c" stroke-width="1.4" marker-end="url(#ar2)"/>
+      <rect x="26" y="126" width="140" height="44" rx="8" fill="#0d6e6e"/>
+      <text x="96" y="146" text-anchor="middle" class="t-s t-b" style="fill:#fff">Scrambled ID</text>
+      <text x="96" y="162" text-anchor="middle" class="t-xs" style="fill:#d7ecea">64 random-looking bytes</text>
+      <text x="645" y="150" text-anchor="middle" class="t-xs">sees neither the number</text>
+      <text x="645" y="165" text-anchor="middle" class="t-xs">nor the result</text>
+    </svg>

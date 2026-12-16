@@ -1,0 +1,4 @@
+# trust-auth is a git dependency on a private repository. The git CLI uses the credentials the
+# environment provides (a local credential helper, or the deploy key CI loads).
+[net]
+git-fetch-with-cli = true

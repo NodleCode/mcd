@@ -1,0 +1,47 @@
+# Generate the Xcode project with `xcodegen generate` (https://github.com/yonaskolb/XcodeGen).
+# The .xcodeproj is not committed: this file is the source of truth.
+name: MCDHarnessApp
+options:
+  bundleIdPrefix: com.nodle.mcd
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  MCDHarness:
+    path: ../ios-harness
+  MCD:
+    path: ../../clients/swift
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    # 13.x needs Swift tools 6.2, newer than the CI runner. 12.19.3 is a 2026-10 patch release.
+    exactVersion: 12.19.3
+targets:
+  MCDHarnessApp:
+    type: application
+    platform: iOS
+    sources: [MCDHarnessApp]
+    dependencies:
+      - package: MCDHarness
+      - package: MCD
+      - package: Firebase
+        product: FirebaseAuth
+    info:
+      path: MCDHarnessApp/Info.plist
+      properties:
+        CFBundleDisplayName: MCD Harness
+        UILaunchScreen: {}
+        NSContactsUsageDescription: The harness canonicalizes your contacts' numbers on the device and looks them up in the blinded directory. Numbers never leave the device in the clear.
+        BGTaskSchedulerPermittedIdentifiers: [com.nodle.mcd.harness.round]
+        UIBackgroundModes: [fetch, processing, remote-notification]
+        # Firebase phone auth's reCAPTCHA fallback returns through this scheme: the
+        # REVERSED_CLIENT_ID from GoogleService-Info.plist, set as a build setting (runbook).
+        CFBundleURLTypes:
+          - CFBundleURLSchemes: ["$(FIREBASE_REVERSED_CLIENT_ID)"]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nodle.mcd.harness
+        SWIFT_VERSION: "6.0"
+        CODE_SIGN_STYLE: Automatic
+        # Set your team to run on a device. The simulator needs none.
+        DEVELOPMENT_TEAM: ""
+        GENERATE_INFOPLIST_FILE: NO
+        FIREBASE_REVERSED_CLIENT_ID: com.googleusercontent.apps.unset

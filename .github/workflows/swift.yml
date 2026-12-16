@@ -1,0 +1,107 @@
+name: Swift client
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "clients/swift/**"
+      - "harness/vectors/**"
+      - "Package.swift"
+      - ".github/workflows/swift.yml"
+  push:
+    branches: [main]
+    paths:
+      - "clients/swift/**"
+      - "harness/vectors/**"
+      - "Package.swift"
+      - ".github/workflows/swift.yml"
+
+concurrency:
+  group: swift-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # macos-15's default Xcode (Swift 6.1). The iOS 18.5 simulator runtime ships with it.
+  XCODE: /Applications/Xcode_16.4.app
+
+jobs:
+  test:
+    # The KAT gate (stack doc section 2): every frozen corpus in harness/vectors, read in place,
+    # fails this job on any mismatch. The corpora are in the path filter, so a corpus change
+    # reruns it.
+    name: build · corpora · coverage
+    runs-on: macos-15
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: clients/swift
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        # Pinned, so an image update that changes the default Xcode cannot change the compiler here.
+        run: |
+          sudo xcode-select -s "$XCODE"
+          swift --version
+
+      - name: Cache SwiftPM
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: clients/swift/.build
+          key: swiftpm-${{ runner.os }}-${{ hashFiles('clients/swift/Package.resolved') }}
+
+      - name: Build, warnings as errors
+        run: swift build --build-tests -Xswiftc -warnings-as-errors
+
+      - name: Test (crypto-kat, l1-kat, enroll-kat, canonicalization, RFC 9497)
+        run: swift test --enable-code-coverage
+
+      - name: Coverage (≥80% lines and regions)
+        run: ./scripts/coverage.sh 80
+
+      - name: Every iOS and macOS slice of Clibsodium has the client's libsodium functions
+        # nm over the resolved xcframework, the device slice included, which no CI job links.
+        # Guards a swift-sodium bump against a minimal libsodium.
+        run: ./scripts/check-libsodium.sh
+
+      - name: The root Package.swift, which apps resolve by tag, mirrors this one
+        run: ./scripts/check-root-manifest.sh
+
+  ios-simulator:
+    # The same test target on an iOS Simulator, so the client runs against the simulator slice of
+    # Clibsodium.xcframework and compiles against the iOS SDK and the package's iOS 15 floor.
+    name: iOS Simulator · corpora
+    runs-on: macos-15
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: clients/swift
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: |
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Cache SwiftPM checkouts
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: clients/swift/.build/xcode/SourcePackages
+          key: swiftpm-xcode-${{ runner.os }}-${{ hashFiles('clients/swift/Package.resolved') }}
+
+      - name: Test on the iOS Simulator (every corpus, RFC 9497)
+        # The simulator reads harness/vectors in place through the host file system, as on macOS.
+        run: >-
+          xcodebuild test -scheme MCD
+          -destination 'platform=iOS Simulator,name=iPhone 16,OS=18.5'
+          -derivedDataPath .build/xcode
+          -clonedSourcePackagesDirPath .build/xcode/SourcePackages
+          CODE_SIGNING_ALLOWED=NO -quiet

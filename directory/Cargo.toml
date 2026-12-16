@@ -1,0 +1,40 @@
+[package]
+name = "mcd-directory"
+description = "L1 directory service: VOPRF evaluation over the published key, and discovery-key enrollment."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+axum = "0.8"
+base64 = "0.22"
+ed25519-dalek = "2"
+# Same major and backend as trust-auth, so the build carries one copy. trust-auth verifies access
+# tokens only, so the enrollment grant (`typ: mcd-enroll+jwt`, no leeway) is checked with it here.
+jsonwebtoken = { version = "10", features = ["aws_lc_rs"] }
+mcd-core = { path = "../crates/mcd-core" }
+rand_core = { version = "0.6", features = ["getrandom"] }
+# Already in the build through trust-auth. Used for quota/consume and the JWKS fetch.
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+# Cloud SQL for PostgreSQL user table. Runtime queries only, so builds need no database.
+sqlx = { version = "0.8", default-features = false, features = ["macros", "migrate", "postgres", "runtime-tokio"] }
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+# v2.3.0 is the first release with the JWKS cache and `remaining` in the 429 body.
+trust-auth = { git = "https://github.com/NodleCode/trust-relay", tag = "v2.3.0" }
+voprf = { version = "0.5", features = ["alloc"] }
+
+[dev-dependencies]
+ed25519-dalek = { version = "2", features = ["pkcs8", "rand_core"] }
+http-body-util = "0.1"
+# The deletion test reads the table through the builder's own snapshot.
+mcd-builder = { path = "../builder" }
+tower = { version = "0.5", features = ["util"] }
