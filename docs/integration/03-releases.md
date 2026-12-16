@@ -95,15 +95,17 @@ credential:
 
 | Where | Credential |
 |---|---|
-| A developer machine | A classic personal access token with `read:packages`, from an account with read access to this repository. Fine-grained tokens do not work with the Maven registry |
-| The app's CI | A classic token with `read:packages`, stored as a CI secret, from a machine account with read access to this repository. Maven packages on GitHub take their permissions from this repository, so another repository's own `GITHUB_TOKEN` cannot read them |
+| A developer machine | A classic personal access token with `read:packages`. From 0.3.2 the packages are public, so any GitHub account's token reads them. Fine-grained tokens do not work with the Maven registry |
+| The app's CI | A classic token with `read:packages`, stored as a CI secret. Maven packages on GitHub take their permissions from the repository that published them, so another repository's own `GITHUB_TOKEN` cannot be relied on to read them |
 
 ```kotlin
 // settings.gradle.kts
 dependencyResolutionManagement {
     repositories {
         maven {
-            url = uri("https://maven.pkg.github.com/NodleCode/mcd")
+            // NodleCode/*: 0.3.2 and later come from NodleCode/mcd, earlier versions from the
+            // repository that published them.
+            url = uri("https://maven.pkg.github.com/NodleCode/*")
             credentials {
                 username = providers.gradleProperty("gpr.user").orElse(providers.environmentVariable("GITHUB_ACTOR")).get()
                 password = providers.gradleProperty("gpr.key").orElse(providers.environmentVariable("GITHUB_TOKEN")).get()
@@ -148,9 +150,8 @@ android {
 - Add the package in Xcode: *File → Add Package Dependencies*,
   `https://github.com/NodleCode/mcd.git`, *Exact Version* `X.Y.Z`, product `MCD`.
   An SPM package sits beside the CocoaPods workspace in the same project.
-- The repository is private: each developer's Xcode needs a GitHub account with read access
-  (*Settings → Accounts*), and the app's CI a token with read access to this repository, for example
-  in `~/.netrc` for `github.com`.
+- The repository is public: Xcode and the app's CI resolve the package without GitHub credentials.
+  Versions before 0.3.2 were tagged in an earlier repository, so move to `0.3.2` together with the URL.
 - **The iOS app must replace its `Sodium` pod.** It links `Sodium` 0.9.1, a minimal libsodium
   1.0.18 without ristretto255, and `MCD` brings swift-sodium 0.12.0 (a full libsodium 1.0.22)
   through SwiftPM. Two static libsodium copies in one binary can clash or mix at link time. Remove
@@ -158,6 +159,15 @@ android {
   use too (D8). Build the app once with both before relying on it.
 
 ## 5. Release notes
+
+### 0.3.2
+
+- **The first release from this repository, under Apache-2.0.** The client code is the same as
+  0.3.1. The packages' metadata now names the Apache License 2.0, and the packages and the Swift tag
+  now come from `NodleCode/mcd`.
+- **Upgrade:** no API change. Android: set the Maven repository to
+  `https://maven.pkg.github.com/NodleCode/*` and bump to `0.3.2`. iOS: set the package URL to
+  `https://github.com/NodleCode/mcd.git` and bump to `0.3.2`.
 
 ### 0.2.1
 
