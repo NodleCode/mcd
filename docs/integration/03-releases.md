@@ -95,7 +95,7 @@ credential:
 
 | Where | Credential |
 |---|---|
-| A developer machine | A classic personal access token with `read:packages`. From 0.3.2 the packages are public, so any GitHub account's token reads them. Fine-grained tokens do not work with the Maven registry |
+| A developer machine | A classic personal access token with `read:packages`. The packages are public, so any GitHub account's token reads them. Fine-grained tokens do not work with the Maven registry |
 | The app's CI | A classic token with `read:packages`, stored as a CI secret. Maven packages on GitHub take their permissions from the repository that published them, so another repository's own `GITHUB_TOKEN` cannot be relied on to read them |
 
 ```kotlin
@@ -103,9 +103,7 @@ credential:
 dependencyResolutionManagement {
     repositories {
         maven {
-            // NodleCode/*: 0.3.2 and later come from NodleCode/mcd, earlier versions from the
-            // repository that published them.
-            url = uri("https://maven.pkg.github.com/NodleCode/*")
+            url = uri("https://maven.pkg.github.com/NodleCode/mcd")
             credentials {
                 username = providers.gradleProperty("gpr.user").orElse(providers.environmentVariable("GITHUB_ACTOR")).get()
                 password = providers.gradleProperty("gpr.key").orElse(providers.environmentVariable("GITHUB_TOKEN")).get()
@@ -166,7 +164,8 @@ android {
   0.3.1. The packages' metadata now names the Apache License 2.0, and the packages and the Swift tag
   now come from `NodleCode/mcd`.
 - **Upgrade:** no API change. Android: set the Maven repository to
-  `https://maven.pkg.github.com/NodleCode/*` and bump to `0.3.2`. iOS: set the package URL to
+  `https://maven.pkg.github.com/NodleCode/mcd` and bump to `0.3.2`. Android versions before 0.3.2
+  are no longer published, so a build still on one fails until it moves. iOS: set the package URL to
   `https://github.com/NodleCode/mcd.git` and bump to `0.3.2`.
 
 ### 0.2.1

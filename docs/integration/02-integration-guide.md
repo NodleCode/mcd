@@ -67,7 +67,7 @@ process, and how developers and CI get access, are in [03 — Releases](03-relea
 | | |
 |---|---|
 | Coordinates | `com.nodle.mcd:mcd-android:<version>`, which brings `com.nodle.mcd:mcd`. For test timing (section 9.1), `debugImplementation("com.nodle.mcd:mcd-testing:<version>")`, never in release |
-| Repository | GitHub Packages, `https://maven.pkg.github.com/NodleCode/*`. Public from 0.3.2, read with any account's token |
+| Repository | GitHub Packages, `https://maven.pkg.github.com/NodleCode/mcd`. Public, read with any account's token |
 | Credentials | A **classic** GitHub token with `read:packages`, for each developer and for CI. Fine-grained tokens do not work with GitHub Packages' Maven registry |
 | App `minSdk` | 26. `StorageProtection.LOCKED` needs API 28 and is refused below it |
 | Brings in | kotlinx-coroutines-core, kotlinx-serialization-json, androidx.work, libphonenumber 9.0.43, BouncyCastle `bcprov-jdk18on` 1.87, ionspin's libsodium binding, and a full libsodium build for four ABIs |
@@ -75,7 +75,7 @@ process, and how developers and CI get access, are in [03 — Releases](03-relea
 ```kotlin
 // settings.gradle.kts, next to the existing maven.nodle.io block
 maven {
-    url = uri("https://maven.pkg.github.com/NodleCode/*")
+    url = uri("https://maven.pkg.github.com/NodleCode/mcd")
     credentials {
         username = providers.gradleProperty("gpr.user").orNull ?: System.getenv("GPR_USER")
         password = providers.gradleProperty("gpr.key").orNull ?: System.getenv("GPR_TOKEN")
