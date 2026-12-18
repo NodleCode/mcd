@@ -1,6 +1,8 @@
-# Mutual Contact Discovery
+# Private Mutual Contact Discovery
 
 *Nodle · Lite paper*
+
+**Secure connections between people who already know each other, with no social graph ever collected**
 
 Find the people you already know, and connect only when you both want to, without anyone collecting your address book or learning who knows whom.
 
